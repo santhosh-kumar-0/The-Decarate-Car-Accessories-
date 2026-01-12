@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Send, User, Phone, Mail, Car, MessageSquare, Check } from 'lucide-react'
+import { openWhatsApp } from '../utils/whatsapp'
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -19,24 +20,34 @@ const ContactForm = () => {
     setIsSubmitting(true)
 
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500))
-      
-      console.log('Form submitted:', formData)
-      setIsSubmitted(true)
-      
-      // Reset form after successful submission
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        carModel: '',
-        subject: '',
-        message: ''
+      // Send to WhatsApp
+      const result = openWhatsApp({
+        ownerPhone: '923055555555', // Owner's WhatsApp number
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        carModel: formData.carModel,
+        service: formData.subject,
+        message: formData.message
       })
-      
-      // Reset success message after 5 seconds
-      setTimeout(() => setIsSubmitted(false), 5000)
+
+      if (result.success) {
+        console.log('Form submitted and sent to WhatsApp:', formData)
+        setIsSubmitted(true)
+        
+        // Reset form after successful submission
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          carModel: '',
+          subject: '',
+          message: ''
+        })
+        
+        // Reset success message after 5 seconds
+        setTimeout(() => setIsSubmitted(false), 5000)
+      }
     } catch (error) {
       console.error('Error submitting form:', error)
     } finally {

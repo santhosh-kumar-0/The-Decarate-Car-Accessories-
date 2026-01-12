@@ -1,11 +1,12 @@
 export const WHATSAPP_CONFIG = {
-  phoneNumber: '1234567890', // Replace with actual number
+  phoneNumber: '923055555555', // Owner's WhatsApp number (Pakistan)
   defaultMessage: 'Hello THE DECARATE, I would like to inquire about your services.',
   businessName: 'THE DECARATE Car Accessories'
 }
 
 export const generateWhatsAppLink = (params = {}) => {
   const {
+    ownerPhone = WHATSAPP_CONFIG.phoneNumber,
     phone = WHATSAPP_CONFIG.phoneNumber,
     message = WHATSAPP_CONFIG.defaultMessage,
     name = '',
@@ -13,6 +14,9 @@ export const generateWhatsAppLink = (params = {}) => {
     carModel = '',
     service = ''
   } = params
+
+  // Use ownerPhone if provided, otherwise fall back to phone parameter
+  const recipientPhone = ownerPhone || phone
 
   // Format the message
   let formattedMessage = `*${WHATSAPP_CONFIG.businessName} - New Inquiry*\n\n`
@@ -26,7 +30,7 @@ export const generateWhatsAppLink = (params = {}) => {
   // Encode for URL
   const encodedMessage = encodeURIComponent(formattedMessage.trim())
   
-  return `https://wa.me/${phone}?text=${encodedMessage}`
+  return `https://wa.me/${recipientPhone}?text=${encodedMessage}`
 }
 
 export const validatePhoneNumber = (phone) => {

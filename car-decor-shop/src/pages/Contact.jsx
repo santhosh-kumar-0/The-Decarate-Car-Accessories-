@@ -12,6 +12,7 @@ import {
   MessageSquare
 } from 'lucide-react'
 import ContactForm from '../components/ContactForm'
+import { openWhatsApp } from '../utils/whatsapp'
 
 const Contact = () => {
   const location = useLocation()
@@ -132,6 +133,21 @@ const Contact = () => {
                   ))}
                 </div>
               ))}
+            </div>
+
+            {/* WhatsApp Quick Contact */}
+            <div className="whatsapp-section">
+              <div className="whatsapp-card">
+                <div className="whatsapp-card-icon">💬</div>
+                <h3>Chat with Us on WhatsApp</h3>
+                <p>Get instant support and quick responses</p>
+                <button 
+                  className="btn-whatsapp"
+                  onClick={() => openWhatsApp({ message: 'Hello, I would like to know more about your services.' })}
+                >
+                  <span>Open WhatsApp Chat</span>
+                </button>
+              </div>
             </div>
 
             {/* Map Section */}
@@ -590,6 +606,66 @@ const Contact = () => {
           }
         }
 
+        /* WhatsApp Section */
+        .whatsapp-section {
+          margin: 50px 0;
+          padding: 50px 30px;
+          background: linear-gradient(135deg, rgba(37, 211, 102, 0.1) 0%, rgba(37, 211, 102, 0.05) 100%);
+          border-radius: 16px;
+          text-align: center;
+        }
+
+        .whatsapp-card {
+          background: white;
+          padding: 40px 30px;
+          border-radius: 14px;
+          border: 2px solid #25d366;
+          box-shadow: 0 8px 24px rgba(37, 211, 102, 0.15);
+          max-width: 500px;
+          margin: 0 auto;
+        }
+
+        .whatsapp-card-icon {
+          font-size: 4rem;
+          margin-bottom: 20px;
+        }
+
+        .whatsapp-card h3 {
+          font-size: 1.8rem;
+          color: var(--text-primary);
+          margin-bottom: 12px;
+        }
+
+        .whatsapp-card p {
+          color: var(--text-secondary);
+          font-size: 1rem;
+          margin-bottom: 25px;
+          line-height: 1.6;
+        }
+
+        .btn-whatsapp {
+          background: linear-gradient(135deg, #25d366, #20ba5a);
+          color: white;
+          padding: 14px 40px;
+          border: none;
+          border-radius: 10px;
+          font-weight: 600;
+          font-size: 1rem;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          display: inline-block;
+        }
+
+        .btn-whatsapp:hover {
+          background: linear-gradient(135deg, #20ba5a, #1aa850);
+          transform: translateY(-3px);
+          box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:active {
+          transform: translateY(-1px);
+        }
+
         /* Responsive */
         @media (max-width: 1200px) {
           .contact-content {
@@ -625,7 +701,38 @@ const Contact = () => {
             text-align: left;
             align-items: flex-start;
           }
+
+          .whatsapp-section {
+            margin: 40px 0;
+            padding: 30px 16px;
+          }
+
+          .whatsapp-card {
+            padding: 30px 20px;
+          }
+
+          .whatsapp-card-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+          }
+
+          .whatsapp-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+          }
+
+          .whatsapp-card p {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+          }
+
+          .btn-whatsapp {
+            padding: 12px 30px;
+            font-size: 0.95rem;
+            width: 100%;
+          }
         }
+
       `}</style>
     </div>
   )
